@@ -1,4 +1,4 @@
-# AI Product Image Generator
+# AI Product Image Generator(stable diffusion)
 
 An AI-powered application that generates product images from text descriptions using Large Language Models and Stable Diffusion.
 
