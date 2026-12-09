@@ -57,6 +57,7 @@ To run locally, install the required Python libraries and configure a compatible
 - Improve image quality and generation speed.
 
 ## Author
+https://ramcharanrudra09-maker.github.io/AI-Product-Image-Generator/
 
 **Ram Charan**
 
