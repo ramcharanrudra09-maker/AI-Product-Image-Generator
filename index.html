@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Product Image Generator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0b1020;color:#f5f5f5;line-height:1.6}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252d40}
+.logo{font-size:20px;font-weight:bold;color:#a78bfa}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{padding:90px 8%;text-align:center;background:radial-gradient(circle at top,#30245a,#0b1020 65%)}
+.tag{color:#c4b5fd;border:1px solid #6652a8;padding:7px 15px;border-radius:30px;font-size:13px}
+h1{font-size:clamp(36px,6vw,65px);line-height:1.12;margin:28px 0 18px}
+h1 span{color:#a78bfa}
+.hero p{max-width:700px;margin:auto;color:#b9c0d0;font-size:17px}
+.btn{display:inline-block;margin:28px 8px 0;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold;background:#8b5cf6;color:white}
+.btn.secondary{background:transparent;border:1px solid #62518b}
+section{padding:65px 8%}
+.section-title{text-align:center;font-size:30px;margin-bottom:12px}
+.sub{text-align:center;color:#9ca3af;margin-bottom:35px}
+.stats,.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.panel,.feature{background:#151c30;border:1px solid #29334b;border-radius:14px;padding:24px}
+.panel{text-align:center}
+.panel strong{display:block;font-size:30px;color:#c4b5fd}
+.panel span,.feature p{color:#aab2c5;font-size:14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.product{background:#151c30;border:1px solid #29334b;border-radius:13px;overflow:hidden}
+.product img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#252d40}
+.product h3{padding:13px 15px 3px;font-size:16px}
+.product p{padding:0 15px 15px;color:#9ca3af;font-size:13px}
+.feature h3{color:#c4b5fd;margin-bottom:10px}
+footer{text-align:center;padding:30px;color:#929bad;border-top:1px solid #252d40;font-size:14px}
+@media(max-width:600px){header{flex-direction:column;gap:12px}nav a{margin:0 8px}.hero{padding:65px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ AI Product Studio</div>
+<nav>
+<a href="#about">About</a>
+<a href="#gallery">Gallery</a>
+<a href="#technology">Technology</a>
+</nav>
+</header>
+
+<div class="hero">
+<span class="tag">AI-POWERED IMAGE GENERATION</span>
+<h1>Turn Product Ideas Into<br><span>Visual Experiences.</span></h1>
+<p>An AI-powered product image generator that transforms text descriptions into realistic product photography using prompt engineering and Stable Diffusion.</p>
+<a class="btn" href="#gallery">Explore Gallery</a>
+<a class="btn secondary" href="https://github.com/ramcharanrudra09-maker/AI-Product-Image-Generator" target="_blank">View Source Code ↗</a>
+</div>
+
+<section id="about">
+<h2 class="section-title">Project Overview</h2>
+<p class="sub">From a simple text description to AI-generated product visuals.</p>
+<div class="stats">
+<div class="panel"><strong>15</strong><span>Product Images Generated</span></div>
+<div class="panel"><strong>2</strong><span>AI Models Integrated</span></div>
+<div class="panel"><strong>78.8/100</strong><span>Reported Evaluation Score</span></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="section-title">Generated Product Gallery</h2>
+<p class="sub">A collection of AI-generated product images.</p>
+<div class="gallery" id="galleryItems"></div>
+</section>
+
+<section id="technology">
+<h2 class="section-title">Technology Stack</h2>
+<p class="sub">Models and tools used to build the project.</p>
+<div class="features">
+<div class="feature"><h3>Qwen 2.5</h3><p>Qwen2.5-0.5B-Instruct enhances product descriptions into detailed image-generation prompts.</p></div>
+<div class="feature"><h3>Stable Diffusion v1.5</h3><p>Generates realistic product images from engineered text prompts.</p></div>
+<div class="feature"><h3>Python & PyTorch</h3><p>Handles model loading, prompt processing and image generation.</p></div>
+<div class="feature"><h3>Gradio</h3><p>Provides an interactive interface for entering product descriptions and generating images.</p></div>
+</div>
+</section>
+
+<section style="text-align:center">
+<h2 class="section-title">Explore the Project</h2>
+<p class="sub">View the complete implementation and experiment results.</p>
+<a class="btn" href="https://github.com/ramcharanrudra09-maker/AI-Product-Image-Generator" target="_blank">Explore on GitHub ↗</a>
+</section>
+
+<footer>Built with Python, Qwen 2.5 and Stable Diffusion · AI Product Image Generator</footer>
+
+<script>
+const products = [
+"Wireless Headphones","Leather Wallet","Water Bottle",
+"Running Shoes","Smartwatch","Product 6",
+"Product 7","Product 8","Product 9",
+"Product 10","Product 11","Product 12",
+"Product 13","Product 14","Product 15"
+];
+
+document.getElementById("galleryItems").innerHTML = products.map((name,i)=>`
+<div class="product">
+<img src="images/img_${i+1}.png" alt="${name}"
+onerror="this.style.display='none'">
+<h3>${name}</h3>
+<p>AI-generated product visual · Image ${i+1}</p>
+</div>
+`).join("");
+</script>
+</body>
+</html>
